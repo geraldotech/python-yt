@@ -1,0 +1,6 @@
+# Adicione os links do YouTube aqui, um por linha
+# Linhas começadas com # são ignoradas
+# Exemplo:
+# https://www.youtube.com/watch?v=dQw4w9WgXcQ
+
+https://www.youtube.com/watch?v=J0InDj1dQgw&pp=ygUbZ2FsaW5oYSBwaW50YWRpbmFoIGNvbXBsZXRv
