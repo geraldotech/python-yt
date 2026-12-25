@@ -1,6 +1,6 @@
 # YouTube Downloader
 
-Downloader em lote para vídeos públicos do YouTube, usando `yt-dlp`.
+Downloader em lote para vídeos ou apenas o áudio do YouTube, usando `yt-dlp`.
 
 ## Instalação
 
@@ -40,8 +40,55 @@ Por padrão, os arquivos vão para `downloads/`, com qualidade máxima de 720p. 
 caminhos padrão são relativos à pasta do script, portanto ele pode ser executado
 a partir de qualquer diretório.
 
+### Apenas áudio
+
+Para baixar somente o áudio dos links em `links.txt`:
+
+```powershell
+python downloader.py --audio-only
+```
+
+O programa seleciona o melhor áudio disponível e mantém o formato original
+(geralmente `.webm` ou `.m4a`), sem precisar do FFmpeg. Os arquivos são salvos em
+`downloads/`, sem a resolução do vídeo no nome. A opção `--quality` é ignorada
+nesse modo.
+
+Para salvar em MP3:
+
+```powershell
+python downloader.py --audio-format mp3
+```
+
+`--audio-format` já ativa o modo de apenas áudio. Também aceita `m4a`, `opus`,
+`wav` e `flac`; a conversão exige FFmpeg. Use `best` para manter o formato
+original. O programa procura o FFmpeg no PATH e em pastas locais `ffmpeg-*/bin`.
+As opções `--input` e `--output` também funcionam no modo de áudio.
+
+### Extrair áudio de um vídeo local
+
+Se você já tem o vídeo no computador, extraia o áudio sem acessar o YouTube:
+
+```powershell
+python downloader.py --local-file "C:\Videos\meu-video.mp4" --audio-format mp3
+```
+
+Esse modo exige FFmpeg e preserva o vídeo original. Use `--output minha-pasta`
+para escolher a pasta de saída. Arquivos existentes não são sobrescritos.
+`--local-file` não pode ser combinado com `--input` e não lê `links.txt`.
+
+Sem `--audio-format`, ou com `best`, a faixa original é copiada para um arquivo
+`.mka`, sem recodificação nem perda de qualidade. Os formatos `mp3`, `m4a`,
+`opus`, `wav` e `flac` também estão disponíveis.
+
+Baixar o vídeo inteiro antes de extrair o áudio transfere mais dados e também
+pode receber HTTP 403. A conversão local funciona a partir de um arquivo que
+você já possui.
+
 ## Problemas comuns
 
+- **HTTP Error 403: Forbidden:** o YouTube recusou o acesso à mídia. Baixar o
+  vídeo inteiro também pode falhar; se você já tem o arquivo, use `--local-file`
+  para extrair o áudio localmente.
 - **Vídeo indisponível:** o vídeo foi removido, tornado privado, bloqueado por
   região/idade ou a URL está incorreta.
 - **FFmpeg não encontrado:** instale o FFmpeg ou mantenha uma qualidade que o
